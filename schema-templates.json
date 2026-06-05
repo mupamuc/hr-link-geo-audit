@@ -1,0 +1,115 @@
+{
+  "_README": "Готовые JSON-LD шаблоны для HRlink (Tilda). Вставлять в <head> через Tilda: Настройки сайта → ещё → вставить код в HEAD, либо zero-block T123/HTML-блок. ПРОВЕРЬТЕ поля TODO (юрлицо/ИНН, актуальные цифры, ссылки sameAs, значение и источник рейтинга). Каждый блок — отдельный <script type='application/ld+json'>.",
+
+  "1_organization": {
+    "_use_on": "Все страницы (глобально, в HEAD).",
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://hr-link.ru/#organization",
+    "name": "HRlink",
+    "alternateName": "ЭйчАр-линк",
+    "url": "https://hr-link.ru/",
+    "logo": "https://hr-link.ru/favicon.ico",
+    "_TODO_logo": "Замените на URL качественного логотипа (PNG/SVG, ≥112px).",
+    "description": "Система кадрового электронного документооборота (КЭДО) №1 по версии РБК. Подписание кадровых документов онлайн по 377-ФЗ.",
+    "email": "sales@hr-link.ru",
+    "telephone": "+7-812-467-48-81",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Санкт-Петербург",
+      "addressCountry": "RU",
+      "streetAddress": "TODO: точный адрес офиса"
+    },
+    "contactPoint": [
+      { "@type": "ContactPoint", "telephone": "+7-812-467-48-81", "contactType": "sales", "email": "sales@hr-link.ru", "areaServed": "RU", "availableLanguage": "Russian" },
+      { "@type": "ContactPoint", "contactType": "customer support", "email": "help@hr-link.ru", "areaServed": "RU", "availableLanguage": "Russian" }
+    ],
+    "sameAs": [
+      "TODO: https://t.me/... (Telegram)",
+      "TODO: https://vk.com/... (VK)",
+      "https://www.klerk.ru/company/1421/"
+    ]
+  },
+
+  "2_software_application": {
+    "_use_on": "Главная страница.",
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HRlink",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Кадровый электронный документооборот (КЭДО)",
+    "operatingSystem": "Web, iOS, Android",
+    "url": "https://hr-link.ru/",
+    "publisher": { "@id": "https://hr-link.ru/#organization" },
+    "description": "Кадровый электронный документооборот: подписание документов онлайн за 1 минуту, онбординг, командировки, все виды ЭП, интеграция с 1С по 377-ФЗ.",
+    "featureList": [
+      "Подписание кадровых документов онлайн",
+      "Автоматизация онбординга и приёма кандидатов",
+      "Командировки и отпуска",
+      "Все виды электронной подписи (ПЭП, УНЭП, УКЭП)",
+      "Интеграция с 1С и HR-системами через API",
+      "AI-ассистент для HR"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "RUB",
+      "_TODO_price": "Укажите price или хотя бы 'от X руб' / категорию. Если цена по запросу — оставьте url на форму расчёта."
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "9.0",
+      "bestRating": "10",
+      "ratingCount": "1",
+      "_TODO_rating": "ЛИБО используйте пользовательские отзывы (ratingValue+ratingCount с реальных отзывов), ЛИБО оформите рейтинг РБК отдельно как Review (см. блок 5). НЕ выдумывайте ratingCount — Google требует реальные отзывы на странице."
+    }
+  },
+
+  "3_breadcrumb_example": {
+    "_use_on": "Внутренние страницы (пример для /enterprise).",
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://hr-link.ru/" },
+      { "@type": "ListItem", "position": 2, "name": "Крупным компаниям", "item": "https://hr-link.ru/enterprise" }
+    ]
+  },
+
+  "4_faqpage": {
+    "_use_on": "Главная / сегментные страницы — рядом с видимым FAQ-блоком (тексты должны совпадать с видимыми).",
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Что такое КЭДО?",
+        "acceptedAnswer": { "@type": "Answer", "text": "КЭДО — кадровый электронный документооборот: перевод кадровых документов (приёмы, отпуска, командировки, ознакомление с ЛНА) в электронный вид с юридически значимой электронной подписью." }
+      },
+      {
+        "@type": "Question",
+        "name": "Законно ли вести кадровый документооборот без бумаги?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Да. По 377-ФЗ работодатель вправе вести кадровый электронный документооборот без дублирования на бумаге. HRlink обеспечивает юридическую значимость через электронную подпись." }
+      },
+      {
+        "@type": "Question",
+        "name": "Сколько стоит HRlink?",
+        "acceptedAnswer": { "@type": "Answer", "text": "TODO: укажите модель тарификации (например, «от X руб за сотрудника в год» или «по запросу»). Прозрачная цена повышает цитируемость в ИИ-поиске." }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли интегрировать HRlink с 1С?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Да. HRlink интегрируется с 1С и HR-системами через API; типовая настройка интеграции с 1С занимает около 15 минут." }
+      }
+    ]
+  },
+
+  "5_rbc_review_optional": {
+    "_use_on": "Страница /reytingrbk — рейтинг РБК как Review (НЕ как самовыставленный AggregateRating).",
+    "@context": "https://schema.org",
+    "@type": "Review",
+    "itemReviewed": { "@id": "https://hr-link.ru/#organization" },
+    "author": { "@type": "Organization", "name": "РБК" },
+    "reviewRating": { "@type": "Rating", "ratingValue": "90.2", "bestRating": "100" },
+    "reviewBody": "HRlink — система КЭДО №1 по версии РБК: 90.2 из 100, максимальные баллы в 11 из 14 групп критериев.",
+    "url": "https://hr-link.ru/reytingrbk"
+  }
+}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO + SEO Аудит — HRlink</title>
+<meta name="description" content="GEO-first SEO аудит сайта hr-link.ru: цитируемость КЭДО-лидера в ИИ-поиске, технические находки и план роста.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06100d; --bg2:#0a1714; --panel:rgba(255,255,255,.04); --line:rgba(255,255,255,.10);
+    --txt:#e9f5f0; --mut:#94ada4; --dim:#5f7a70;
+    --tl:#16d39a; --tl2:#5eead4; --in:#818cf8; --grn:#34d399; --amb:#fbbf24; --org:#fb923c; --red:#f87171;
+    --glass:rgba(22,211,154,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45}
+  .orb.a{width:600px;height:600px;background:radial-gradient(circle,#0f766e,transparent 70%);top:-200px;right:-150px}
+  .orb.b{width:520px;height:520px;background:radial-gradient(circle,#4338ca,transparent 70%);top:42%;left:-200px}
+  .orb.c{width:480px;height:480px;background:radial-gradient(circle,#0d5d4e,transparent 70%);bottom:-150px;right:8%}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:54px 0}
+  .glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(12px)}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,16,13,.72);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-weight:800;letter-spacing:2px;font-size:15px;display:flex;align-items:center;gap:10px}
+  .brand i{width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--tl),var(--in));box-shadow:0 0 14px var(--tl)}
+  .nav-links{display:flex;gap:22px;font-size:13.5px}
+  .nav-links a{color:var(--mut);text-decoration:none;transition:.2s}
+  .nav-links a:hover{color:var(--tl)}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  .hero{padding-top:64px;padding-bottom:30px;text-align:center}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;color:var(--tl2);background:var(--glass);border:1px solid rgba(94,234,212,.25);padding:7px 15px;border-radius:100px;margin-bottom:26px}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--tl2);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.5)}70%{box-shadow:0 0 0 12px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+  h1.title{font-size:clamp(34px,6vw,62px);font-weight:800;line-height:1.05;letter-spacing:-1px;margin-bottom:18px}
+  h1.title .g{background:linear-gradient(120deg,var(--tl),var(--tl2) 45%,var(--in));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{font-size:clamp(15px,2vw,18px);color:var(--mut);max-width:640px;margin:0 auto 10px}
+  .url{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--tl);margin-bottom:8px}
+  .meta-row{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--dim)}
+  .meta-row b{color:var(--txt);font-weight:600}
+
+  .score-card{display:flex;gap:40px;align-items:center;padding:38px;margin-top:38px;flex-wrap:wrap;justify-content:center}
+  .gauge{position:relative;width:210px;height:210px;flex-shrink:0}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gauge .num b{font-size:54px;font-weight:800;line-height:1}
+  .gauge .num span{font-size:13px;color:var(--mut);letter-spacing:1px}
+  .verdict{flex:1;min-width:280px;text-align:left}
+  .verdict .badge{display:inline-block;font-size:13px;font-weight:700;padding:6px 14px;border-radius:8px;background:rgba(251,191,36,.15);color:var(--amb);border:1px solid rgba(251,191,36,.3);margin-bottom:14px}
+  .verdict h2{font-size:25px;font-weight:800;margin-bottom:12px}
+  .verdict p{color:var(--mut);font-size:15px}
+
+  .bars{padding:34px 38px;margin-top:24px}
+  .bar-row{margin-bottom:20px}.bar-row:last-child{margin-bottom:0}
+  .bar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;font-size:14.5px}
+  .bar-head .lbl{font-weight:600}.bar-head .lbl small{color:var(--dim);font-weight:400;margin-left:8px}
+  .bar-head .val{font-family:'JetBrains Mono',monospace;font-weight:600}
+  .track{height:9px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden}
+  .fill{height:100%;width:0;border-radius:100px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+  .sec-head{margin-bottom:30px}
+  .sec-head .kick{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--tl);font-weight:600;margin-bottom:10px}
+  .sec-head h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px}
+  .sec-head p{color:var(--mut);margin-top:10px;max-width:680px}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  @media(max-width:720px){.g2{grid-template-columns:1fr}}
+  .card{padding:22px 22px 20px;transition:.25s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-3px);border-color:rgba(22,211,154,.3)}
+  .card .ic{font-size:22px;margin-bottom:12px;display:block}
+  .card h3{font-size:16.5px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .card p{font-size:13.8px;color:var(--mut)}
+  .card .fix{margin-top:11px;font-size:13px;color:var(--tl2);border-top:1px solid var(--line);padding-top:10px}
+  .card .fix b{color:var(--txt)}
+  .sev{font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:6px;text-transform:uppercase}
+  .s-crit{background:rgba(248,113,113,.16);color:var(--red)}
+  .s-high{background:rgba(251,146,60,.16);color:var(--org)}
+  .edge-l{border-left:3px solid}.e-red{border-left-color:var(--red)}.e-org{border-left-color:var(--org)}
+
+  .wins{display:flex;flex-wrap:wrap;gap:10px}
+  .win{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--mut);background:var(--panel);border:1px solid var(--line);padding:9px 14px;border-radius:11px}
+  .win svg{flex-shrink:0}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{padding:22px;text-align:center}
+  .stat b{display:block;font-size:30px;font-weight:800;background:linear-gradient(120deg,var(--tl),var(--in));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat span{font-size:12.5px;color:var(--mut)}
+
+  .road{position:relative;padding-left:30px}
+  .road::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--tl),var(--in),transparent)}
+  .phase{position:relative;margin-bottom:24px;padding:20px 22px}
+  .phase::before{content:"";position:absolute;left:-26px;top:24px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--tl);box-shadow:0 0 12px var(--tl)}
+  .phase .ph-t{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .phase .ph-t .when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--tl);background:var(--glass);padding:4px 10px;border-radius:7px;border:1px solid rgba(22,211,154,.2)}
+  .phase .ph-t h3{font-size:17px;font-weight:700}
+  .phase ul{list-style:none;display:grid;gap:8px}
+  .phase li{font-size:14px;color:var(--mut);padding-left:24px;position:relative}
+  .phase li::before{content:"→";position:absolute;left:0;color:var(--tl)}
+
+  .paradox{padding:36px;text-align:center;background:linear-gradient(135deg,rgba(22,211,154,.07),rgba(129,140,248,.05));border:1px solid rgba(22,211,154,.2)}
+  .paradox h2{font-size:24px;margin-bottom:14px}
+  .paradox p{color:var(--mut);max-width:730px;margin:0 auto;font-size:15.5px}
+  .paradox .assets{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--tl2);background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.25);padding:6px 13px;border-radius:8px}
+
+  .file{display:flex;align-items:center;gap:14px;padding:16px 18px}
+  .file .fic{width:40px;height:40px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid rgba(22,211,154,.2)}
+  .file .ft b{font-size:14.5px}.file .ft span{font-size:12.5px;color:var(--dim)}
+
+  .srcs{display:flex;flex-wrap:wrap;gap:10px}
+  .srcs a{font-size:13px;color:var(--mut);text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:8px 13px;border-radius:9px;transition:.2s}
+  .srcs a:hover{color:var(--tl);border-color:rgba(22,211,154,.3)}
+  footer{border-top:1px solid var(--line);padding:34px 0 50px;text-align:center;color:var(--dim);font-size:13px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><i></i>HRlink · GEO AUDIT</div>
+    <div class="nav-links">
+      <a href="#score">Оценка</a><a href="#critical">Проблемы</a><a href="#geo">ИИ-поиск</a><a href="#road">План</a><a href="#assets">Активы</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="tag"><span class="pulse"></span>GEO-first SEO · ИИ-видимость</div>
+  <h1 class="title">GEO + SEO аудит<br><span class="g">HRlink</span></h1>
+  <p class="sub">Лидер рынка КЭДО глазами ИИ-поиска: цитирует ли ChatGPT, Perplexity, Google AI Overviews и Яндекс Нейро сам сайт — или конкурентов вместо него.</p>
+  <div class="url">https://hr-link.ru/</div>
+  <div class="meta-row">
+    <div>Объект: <b>КЭДО · B2B SaaS</b></div>
+    <div>Дата: <b>05.06.2026</b></div>
+    <div>Метод: <b>GEO-first</b></div>
+  </div>
+</header>
+
+<section id="score" class="wrap">
+  <div class="score-card glass reveal">
+    <div class="gauge">
+      <svg width="210" height="210" viewBox="0 0 210 210">
+        <circle cx="105" cy="105" r="92" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="15"/>
+        <circle id="arc" cx="105" cy="105" r="92" fill="none" stroke="url(#gr)" stroke-width="15" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578"/>
+        <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#16d39a"/></linearGradient></defs>
+      </svg>
+      <div class="num"><b id="scoreNum" style="color:var(--amb)">0</b><span>из 100</span></div>
+    </div>
+    <div class="verdict">
+      <span class="badge">🟡 Средне · потенциал не раскрыт</span>
+      <h2>Лидер прячет свои козыри от ИИ</h2>
+      <p>HRlink — КЭДО №1 по версии РБК, сильнейший внешний авторитет (РБК, picktech, soware, a2is). ИИ уже знает бренд. Но <b style="color:var(--txt)">собственный сайт мешает цитировать преимущества</b>: ноль структурированных данных, цифры и логотипы клиентов — картинками, коммерческие страницы закрыты в robots, на главной нет H1.</p>
+    </div>
+  </div>
+
+  <div class="bars glass reveal">
+    <div class="bar-row" data-v="45" data-c="--org"><div class="bar-head"><span class="lbl">Цитируемость в ИИ <small>вес 25%</small></span><span class="val">45/100</span></div><div class="track"><div class="fill"></div></div></div>
+    <div class="bar-row" data-v="80" data-c="--grn"><div class="bar-head"><span class="lbl">Авторитет бренда <small>вес 20%</small></span><span class="val">80/100</span></div><div class="track"><div class="fill"></div></div></div>
+    <div class="bar-row" data-v="60" data-c="--amb"><div class="bar-head"><span class="lbl">Контент и E-E-A-T <small>вес 20%</small></span><span class="val">60/100</span></div><div class="track"><div class="fill"></div></div></div>
+    <div class="bar-row" data-v="50" data-c="--amb"><div class="bar-head"><span class="lbl">Технический SEO <small>вес 15%</small></span><span class="val">50/100</span></div><div class="track"><div class="fill"></div></div></div>
+    <div class="bar-row" data-v="10" data-c="--red"><div class="bar-head"><span class="lbl">Структурированные данные <small>вес 10%</small></span><span class="val">10/100</span></div><div class="track"><div class="fill"></div></div></div>
+    <div class="bar-row" data-v="30" data-c="--org"><div class="bar-head"><span class="lbl">Оптимизация под платформы <small>вес 10%</small></span><span class="val">30/100</span></div><div class="track"><div class="fill"></div></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head reveal"><div class="kick">Сильная база</div><h2>Что уже работает</h2></div>
+  <div class="wins reveal">
+    <div class="win"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>КЭДО №1 по версии РБК (90.2/100)</div>
+    <div class="win"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>7700+ компаний · 2 млн пользователей</div>
+    <div class="win"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Клиенты: Heineken, PUMA, hh.ru</div>
+    <div class="win"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Title + meta description сильные</div>
+    <div class="win"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>ИИ-краулеры допущены (200)</div>
+    <div class="win"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Sitemap 217 URL + сегментные страницы</div>
+    <div class="win"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Богатый контент: блог, база знаний, кейсы</div>
+  </div>
+</section>
+
+<section id="critical" class="wrap">
+  <div class="sec-head reveal"><div class="kick" style="color:var(--red)">Приоритет P0</div><h2>Критические проблемы</h2><p>Три блокера, из-за которых ИИ цитирует агрегаторы вместо hr-link.ru.</p></div>
+  <div class="grid g2">
+    <div class="card glass edge-l e-red reveal">
+      <h3><span class="sev s-crit">Critical</span> Ноль структурированных данных</h3>
+      <p>JSON-LD не найден <b>нигде</b> — ни на главной, ни на /about, /enterprise, /reytingrbk. Нет Organization, SoftwareApplication, а главное — <b>рейтинг РБК 90.2 и отзывы не размечены</b>.</p>
+      <div class="fix"><b>Фикс:</b> вставить JSON-LD через Tilda (HEAD/zero-block). Шаблоны готовы.</div>
+    </div>
+    <div class="card glass edge-l e-red reveal">
+      <h3><span class="sev s-crit">Critical</span> Козыри спрятаны в картинках</h3>
+      <p>«7700 компаний», «2 млн пользователей», логотипы Heineken/PUMA/hh.ru — <b>0 вхождений в тексте</b> главной (это графика). Из 149 картинок <b>alt только у 5</b>.</p>
+      <div class="fix"><b>Фикс:</b> вынести цифры и клиентов в реальный текст + alt логотипам.</div>
+    </div>
+    <div class="card glass edge-l e-red reveal">
+      <h3><span class="sev s-crit">Critical</span> robots блокирует коммерцию</h3>
+      <p>В robots.txt (1120 Disallow) закрыты <code>/price</code>, <code>/demo</code>, <code>/ai-assistant</code>, <code>/business_trips</code>. Страницы отдают 200, но скрыты от индексации.</p>
+      <div class="fix"><b>Фикс:</b> отделить служебные дубли Tilda от продуктовых; открыть цену/демо/фичи.</div>
+    </div>
+    <div class="card glass edge-l e-org reveal">
+      <h3><span class="sev s-high">High</span> Нет H1 на ключевых страницах</h3>
+      <p>Главная — <b>0 H1</b>, /about — 0, /reytingrbk — 0. И поисковики, и ИИ читают H1 как тему страницы.</p>
+      <div class="fix"><b>Фикс:</b> ровно один H1 с ключевым запросом на каждой странице.</div>
+    </div>
+    <div class="card glass edge-l e-org reveal">
+      <h3><span class="sev s-high">High</span> Тяжёлые страницы + нет lang</h3>
+      <p>Главная <b>2.4 МБ</b>, /about 2.1 МБ (Tilda). Атрибут <code>&lt;html lang&gt;</code> пустой. LCP на мобильных под риском.</p>
+      <div class="fix"><b>Фикс:</b> lazy-load, сжатие, добавить lang="ru", замерить CWV.</div>
+    </div>
+    <div class="card glass edge-l e-org reveal">
+      <h3><span class="sev s-high">High</span> Нет llms.txt</h3>
+      <p><code>/llms.txt</code> → нет файла. Для SaaS-лидера это быстрый способ дать ИИ структурированную выжимку. <b style="color:var(--tl2)">Файл уже подготовлен.</b></p>
+      <div class="fix"><b>Фикс:</b> залить llms.txt в корень.</div>
+    </div>
+  </div>
+</section>
+
+<section id="geo" class="wrap">
+  <div class="sec-head reveal"><div class="kick">ИИ-поиск</div><h2>Где теряется цитируемость</h2><p>Почему на запрос «лучший КЭДО» ИИ ссылается на picktech и soware, а не на сам HRlink.</p></div>
+  <div class="grid g2">
+    <div class="card glass reveal"><span class="ic">⚖️</span><h3>Конкуренты владеют сравнениями</h3><p>«HRlink vs Контур.КЭДО / СБИС», «аналоги HRlink» — отданы агрегаторам. У HRlink нет своих сравнительных страниц под эти высокоинтентные запросы.</p></div>
+    <div class="card glass reveal"><span class="ic">💬</span><h3>Нет формата «вопрос-ответ»</h3><p>Ни FAQ, ни абзацев-ответов («Что такое КЭДО?», «Законно ли по 377-ФЗ?», «Сколько стоит?»). ИИ цитирует короткие самодостаточные ответы.</p></div>
+    <div class="card glass reveal"><span class="ic">🏷️</span><h3>Цена скрыта от ИИ</h3><p>Все ценовые URL (/price, /table-price, /pricelist) закрыты в robots. На запрос «сколько стоит HRlink» ИИ берёт цифры у агрегаторов, а не из источника.</p></div>
+    <div class="card glass reveal"><span class="ic">🔢</span><h3>Рассинхрон цифр</h3><p>Сайт: «7700 компаний». Часть источников: «5000». ИИ агрегирует и может выдать устаревшую цифру. Нужен единый факт-лист с датой.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="paradox glass reveal">
+    <div class="kick" style="color:var(--tl)">Главный инсайт</div>
+    <h2>Внешний авторитет сильный — сайт его не закрепляет</h2>
+    <p>ИИ-движки уже знают HRlink: РБК №1, десятки сравнений на picktech, soware, a2is, startpack, отзывы на Клерк. Но когда ИИ идёт на <b style="color:var(--txt)">сам hr-link.ru</b> за фактами — находит страницу без schema, без H1, с цифрами в картинках и закрытой ценой. Итог: ответ строится по <b style="color:var(--txt)">чужим</b> данным. Задача — сделать сайт первоисточником, которым он по праву должен быть.</p>
+    <div class="assets">
+      <span class="chip">РБК №1 · 90.2</span><span class="chip">7700 компаний</span><span class="chip">2 млн юзеров</span><span class="chip">35 млн док/год</span><span class="chip">Heineken</span><span class="chip">PUMA</span><span class="chip">hh.ru</span><span class="chip">377-ФЗ</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat glass reveal"><b data-count="51" data-suf="">0</b><span>GEO Score из 100</span></div>
+    <div class="stat glass reveal"><b data-count="0" data-suf="">0</b><span>JSON-LD schema на сайте</span></div>
+    <div class="stat glass reveal"><b data-count="144" data-suf="">0</b><span>из 149 картинок без alt</span></div>
+    <div class="stat glass reveal"><b data-count="80" data-suf="">0</b><span>авторитет бренда /100</span></div>
+  </div>
+</section>
+
+<section id="road" class="wrap">
+  <div class="sec-head reveal"><div class="kick">План роста</div><h2>Дорожная карта 30 / 60 / 90</h2></div>
+  <div class="road">
+    <div class="phase glass reveal">
+      <div class="ph-t"><span class="when">0–30 дней</span><h3>Раскрыть козыри для ИИ</h3></div>
+      <ul>
+        <li>Внедрить JSON-LD: Organization + SoftwareApplication + рейтинг РБК (Review)</li>
+        <li>Вынести цифры и клиентов в текст + alt логотипам</li>
+        <li>Поставить H1 на главную, /about, /reytingrbk</li>
+        <li>Развернуть llms.txt, добавить lang="ru"</li>
+        <li>Ревизия robots: открыть цену/демо/AI-ассистент</li>
+      </ul>
+    </div>
+    <div class="phase glass reveal">
+      <div class="ph-t"><span class="when">30–60 дней</span><h3>Нарастить цитируемость</h3></div>
+      <ul>
+        <li>FAQ-блоки + разметка FAQPage (КЭДО, 377-ФЗ, цена, сроки, 1С)</li>
+        <li>Свои страницы-сравнения «HRlink vs Контур / СБИС / Saby»</li>
+        <li>Единый факт-лист; синхронизировать карточки на агрегаторах</li>
+        <li>alt-тексты по сайту, оптимизация веса страниц</li>
+      </ul>
+    </div>
+    <div class="phase glass reveal">
+      <div class="ph-t"><span class="when">60–90 дней</span><h3>Закрепить лидерство в ИИ-выдаче</h3></div>
+      <ul>
+        <li>Контент-хаб ответов: переход на КЭДО, 377-ФЗ, стоимость внедрения</li>
+        <li>Кейсы клиентов как структурированные истории + Article schema</li>
+        <li>Замерить и оптимизировать Core Web Vitals</li>
+        <li>Мониторинг ответов ChatGPT/Perplexity/Яндекс Нейро о HRlink</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="assets" class="wrap">
+  <div class="sec-head reveal"><div class="kick">Готово к внедрению</div><h2>Приложенные активы</h2><p>Не только аудит — готовые к внедрению файлы.</p></div>
+  <div class="grid g2">
+    <a class="file glass reveal" href="llms.txt" style="text-decoration:none;color:inherit"><div class="fic">🤖</div><div class="ft"><b>llms.txt</b><br><span>Выжимка для ИИ — залить в корень</span></div></a>
+    <a class="file glass reveal" href="schema-templates.json" style="text-decoration:none;color:inherit"><div class="fic">🧩</div><div class="ft"><b>schema-templates.json</b><br><span>Organization, SoftwareApplication, FAQPage, Review</span></div></a>
+    <a class="file glass reveal" href="quick-wins.md" style="text-decoration:none;color:inherit"><div class="fic">⚡</div><div class="ft"><b>quick-wins.md</b><br><span>Чек-лист быстрых правок на 1 неделю</span></div></a>
+    <a class="file glass reveal" href="GEO-AUDIT-REPORT.md" style="text-decoration:none;color:inherit"><div class="fic">📄</div><div class="ft"><b>GEO-AUDIT-REPORT.md</b><br><span>Полный отчёт + план 30/60/90</span></div></a>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head reveal"><div class="kick">Проверка</div><h2>Источники</h2><p>Технические сигналы проверены прямым запросом к сайту с разными User-Agent. Внешний авторитет бренда:</p></div>
+  <div class="srcs reveal">
+    <a href="https://hr-link.ru/" target="_blank" rel="noopener">hr-link.ru</a>
+    <a href="https://www.rbc.ru/industries/news/651fbbbe9a7947008ce7b8f5" target="_blank" rel="noopener">РБК · рейтинг КЭДО</a>
+    <a href="https://picktech.ru/product/hrlink/" target="_blank" rel="noopener">pickTech</a>
+    <a href="https://a2is.ru/catalog/sistemy-kadrovogo-elektronnogo-dokumentooborota-kedo/hrlink" target="_blank" rel="noopener">a2is</a>
+    <a href="https://soware.ru/compare/hrlink-vs-konturkedo" target="_blank" rel="noopener">soware · сравнение</a>
+    <a href="https://startpack.ru/compare/hrlink-vs-kontur-kedo" target="_blank" rel="noopener">startpack</a>
+    <a href="https://www.klerk.ru/company/1421/" target="_blank" rel="noopener">Клерк · отзывы</a>
+  </div>
+</section>
+
+<footer>
+  GEO + SEO аудит подготовлен методом GEO-first SEO · 05.06.2026<br>
+  Полевые Core Web Vitals и индексация требуют доступа к Яндекс.Вебмастер / Google Search Console для точных цифр.
+</footer>
+
+<script>
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const SCORE=51, R=92, C=2*Math.PI*R;
+function animScore(){
+  const arc=document.getElementById('arc'), num=document.getElementById('scoreNum');
+  const off=C-(SCORE/100)*C; arc.style.transition='stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)';
+  requestAnimationFrame(()=>arc.style.strokeDashoffset=off);
+  let v=0; const step=()=>{v+=1;if(v<=SCORE){num.textContent=v;requestAnimationFrame(step)}}; setTimeout(step,200);
+}
+const sObs=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){animScore();sObs.disconnect()}}),{threshold:.4});
+sObs.observe(document.querySelector('.score-card'));
+
+const barObs=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('.bar-row').forEach((row,i)=>{
+    const v=row.dataset.v, c=getComputedStyle(document.documentElement).getPropertyValue(row.dataset.c);
+    const f=row.querySelector('.fill'); f.style.background=`linear-gradient(90deg,${c},${c})`;
+    setTimeout(()=>f.style.width=v+'%',120*i+150);
+  }); barObs.disconnect();
+}}),{threshold:.3});
+barObs.observe(document.querySelector('.bars'));
+
+const stObs=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){
+  const b=e.target.querySelector('b'); const t=+b.dataset.count, suf=b.dataset.suf||'';
+  let v=0; const inc=Math.max(1,Math.ceil(t/40));
+  const run=()=>{v+=inc;if(v>=t){b.textContent=t+suf}else{b.textContent=v+suf;requestAnimationFrame(run)}};
+  if(t>0)run();else b.textContent='0'+suf; stObs.unobserve(e.target);
+}}),{threshold:.5});
+document.querySelectorAll('.stat').forEach(s=>stObs.observe(s));
+</script>
+</body>
+</html>
